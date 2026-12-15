@@ -8,7 +8,8 @@
     "preview": "astro preview",
     "test": "node --test test/",
     "format": "prettier --write .",
-    "lint": "prettier --check ."
+    "lint": "prettier --check .",
+    "dog": "node scripts/dog-rig.mjs && NOENV=1 MIRROR=1 T=0.72 OUT=src/assets/dog-return.svg node scripts/dog-rig.mjs"
   },
   "dependencies": {
     "@astrojs/vercel": "^12.0.1",
