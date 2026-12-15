@@ -1,9 +1,28 @@
 ---
 import Consent from '../components/Consent.astro';
+import { email, social, services } from '../data/site.ts';
 
 const title = 'Blockbit.es — Web3 & AI Product Studio';
-const description = 'Blockbit.es designs and builds blockchain products, Web3 games, AI agents and social media for crypto projects.';
+const description = 'Web3 & AI product studio. We build blockchain apps, smart contracts, Web3 games and AI agents for crypto projects, and grow their communities.';
+const url = new URL('/', Astro.site).href;
 const og = new URL('/og.png', Astro.site);
+// Structured data for search engines and AI agents.
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${url}#website`, url, name: 'Blockbit.es', publisher: { '@id': `${url}#org` } },
+    {
+      '@type': 'Organization', '@id': `${url}#org`, name: 'Blockbit.es', url, description, email,
+      logo: new URL('/favicon-256.png', Astro.site).href, image: og.href,
+      sameAs: Object.values(social),
+      knowsAbout: ['Blockchain development', 'Smart contracts', 'Web3 games', 'AI agents', 'Crypto community management', 'Casper Network', 'Polygon', 'NEAR'],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog', name: 'Services',
+        itemListElement: services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text } })),
+      },
+    },
+  ],
+};
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -12,14 +31,23 @@ const og = new URL('/og.png', Astro.site);
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content={description}>
-  <link rel="canonical" href={new URL('/', Astro.site)}>
+  <link rel="canonical" href={url}>
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM summary">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#185ef7">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Blockbit.es">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content={url}>
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:image" content={og}>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={title}>
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content={'@' + social.x.split('/').pop()}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <link rel="icon" href="/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/favicon-256.png">
   <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>

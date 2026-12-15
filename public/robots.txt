@@ -1,0 +1,6 @@
+# Search engines and AI agents are welcome. LLM-friendly summary: https://blockbit.es/llms.txt
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://blockbit.es/sitemap.xml
