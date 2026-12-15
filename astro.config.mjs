@@ -7,6 +7,13 @@ export default defineConfig({
   output: 'static', // pages are prerendered; only /api/contact runs as a function
   adapter: vercel(),
   build: { inlineStylesheets: 'always' },
+  vite: {
+    build: {
+      // Real browser targets for the CSS minifier (lightningcss). Without them it folds animation-timeline into the
+      // animation shorthand, which browsers reject, and the scroll-linked animations (How we work, footer) never run.
+      cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4'],
+    },
+  },
   redirects: { '/projects': '/#projects' },
   env: {
     schema: {
