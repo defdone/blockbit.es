@@ -1,0 +1,47 @@
+---
+import gamepad from '../assets/gamepad-white.svg';
+import stars from '../assets/stars-white.svg';
+
+const tapes = [
+  ['Blockchain', 'Web3 gaming', 'AI agents', 'Social media'],
+  ['Smart contracts', 'dApps', 'Play-to-earn', 'Community', 'Automation'],
+];
+const icons = [gamepad.src, stars.src];
+// Each tape repeats its words 4x; the animation moves by half, so the loop is seamless.
+const loop = (words: string[]) => [...words, ...words, ...words, ...words];
+---
+<div class="tapes" aria-hidden="true">
+  {tapes.map((words, t) => (
+    <div class={`tape t${t}`}>
+      <div class="track">
+        {loop(words).map((w, i) => (
+          <Fragment>
+            <span class={i % 2 ? 'o' : ''}>{w}</span>
+            <img src={icons[i % 2]} alt="" width="40" height="36">
+          </Fragment>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  // Pause the marquee while it is off screen.
+  const tapes = document.querySelector('.tapes')!;
+  new IntersectionObserver(([e]) => tapes.classList.toggle('off', !e.isIntersecting)).observe(tapes);
+</script>
+
+<style>
+.tapes{position:relative;height:clamp(170px,19vw,270px);overflow:hidden;contain:paint}
+.tape{position:absolute;left:-5%;width:110%;top:50%;padding:clamp(10px,1.2vw,16px) 0;overflow:hidden}
+.t0{background:var(--blue);transform:translateY(-50%) rotate(-4deg);z-index:2;box-shadow:0 8px 0 rgb(15 26 61/.15)}
+.t1{background:var(--ink);transform:translateY(-50%) rotate(3.5deg)}
+.track{display:flex;align-items:center;gap:clamp(20px,2.4vw,36px);width:max-content;animation:run 50s linear infinite;will-change:transform}
+.off .track{animation-play-state:paused}
+.t1 .track{animation-direction:reverse;animation-duration:60s}
+span{font-weight:800;font-size:clamp(24px,3vw,40px);color:#fff;white-space:nowrap;letter-spacing:-.02em}
+.o{color:transparent;-webkit-text-stroke:1.5px #fff}
+img{height:clamp(30px,3vw,42px);width:auto}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(max-width:860px){.t0{top:40%}.t1{top:64%}}
+</style>

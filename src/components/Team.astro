@@ -1,0 +1,27 @@
+---
+import { team } from '../data/site.ts';
+---
+<section class="band team" id="team">
+  <div class="in">
+    <div class="head"><h2>Who you will work with</h2></div>
+    <ul>
+      {team.people.map(p => (
+        <li>
+          <div class="ph"><img src={p.img.src} alt="" width="357" height="228" loading="lazy"></div>
+          <h3>{p.name}</h3>
+          <p>{p.role}</p>
+        </li>
+      ))}
+    </ul>
+    {team.sample && <p class="sample">Sample content: add real names and photos before launch.</p>}
+  </div>
+</section>
+
+<style>
+.team{background:var(--sky)}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:clamp(16px,2.4vw,32px)}
+.ph{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:#fff;border:2px solid var(--blue);margin-bottom:18px;overflow:hidden}
+.ph img{width:78%}
+h3{font-size:clamp(17px,1.6vw,20px)}
+p{color:var(--soft);font-size:15px}
+</style>

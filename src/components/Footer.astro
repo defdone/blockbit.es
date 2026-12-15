@@ -1,0 +1,44 @@
+---
+import logo from '../assets/logo.svg';
+import linkedin from '../assets/icons/linkedin.svg';
+import x from '../assets/icons/x.svg';
+import telegramIcon from '../assets/icons/telegram.svg';
+import { social } from '../data/site.ts';
+
+const links = [
+  { href: social.linkedin, label: 'LinkedIn', icon: linkedin },
+  { href: social.x, label: 'X', icon: x },
+  { href: social.telegram, label: 'Telegram', icon: telegramIcon },
+];
+---
+<footer>
+  <div class="in">
+    <img class="logo" src={logo.src} alt="Blockbit.es" width="140" height="29" loading="lazy">
+    <nav aria-label="Footer">
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="social">
+      {links.map(l => <a href={l.href} target="_blank" rel="noopener" aria-label={l.label}><img src={l.icon.src} alt="" width="20" height="20"></a>)}
+    </div>
+    <p class="copy"><span>© {new Date().getFullYear()} Blockbit.es</span><button type="button" data-privacy>Privacy settings</button></p>
+  </div>
+</footer>
+
+<style>
+footer{background:var(--ink);color:#fff;padding:48px max(5vw,16px) 32px}
+footer :focus-visible{outline-color:#fff}
+.in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.logo{width:140px;filter:invert(1)}
+nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-weight:500}
+nav a{text-decoration:none;padding:11px 0}
+nav a:hover{text-decoration:underline}
+.social{display:flex;gap:8px}
+.social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgb(255 255 255/.1)}
+.social a:hover{background:var(--blue)}
+.social img{width:20px;height:20px;filter:invert(1)}
+.copy{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;color:#b7c2e0;border-top:1px solid rgb(255 255 255/.15);padding-top:20px}
+.copy button{background:none;border:0;padding:12px 0;margin:-12px 0;color:inherit;text-decoration:underline;cursor:pointer;font-size:14px}
+</style>

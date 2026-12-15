@@ -1,0 +1,25 @@
+---
+import logo from '../assets/logo.svg';
+---
+<header>
+  <div class="in">
+    <a class="home" href="#home" aria-label="Blockbit.es home"><img class="logo" src={logo.src} alt="Blockbit.es" width="150" height="31"></a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a class="btn fill" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);max-width:calc(var(--w) + 10vw)}
+.home{display:block;padding:8px 0}
+.logo{width:clamp(116px,13vw,150px)}
+nav{display:flex;align-items:center;gap:clamp(12px,3vw,32px);font-weight:600;font-size:15px}
+nav a:not(.btn){text-decoration:none;padding:12px 0}
+nav a:not(.btn):hover{color:var(--blue)}
+.btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:520px){nav{font-size:14px}.btn{padding:0 14px;font-size:14px}nav a:first-child{display:none}}
+</style>

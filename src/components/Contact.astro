@@ -1,0 +1,109 @@
+---
+import dog from '../assets/dog.svg';
+import { TOPICS } from '../lib/contact.ts';
+import { telegram } from '../data/site.ts';
+---
+<section class="band" id="contact">
+  <div class="in">
+    <div class="dog">
+      <img src={dog.src} alt="Robot dog sitting and thinking" width="580" height="448" loading="lazy">
+      <span class="think" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+    <div>
+      <h2>Let’s work together!</h2>
+      <p class="lede">Tell us what you are building. We reply within 24 hours.</p>
+      <form id="form" action="/api/contact" method="post" novalidate>
+        <fieldset>
+          <legend>What do you need? <span>(optional)</span></legend>
+          <div class="chips">
+            {TOPICS.map(t => <label class="chip"><input type="checkbox" name="topics" value={t}><span>{t}</span></label>)}
+          </div>
+        </fieldset>
+        <div class="row">
+          <label>Name<input id="name" name="name" autocomplete="name" maxlength="200" required></label>
+          <label>Email<input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@company.com" required></label>
+        </div>
+        <label>Message<textarea id="message" name="message" maxlength="5000" required placeholder="e.g. We are launching a play-to-earn game on Polygon and need smart contracts and a community plan."></textarea></label>
+        <label class="hp" aria-hidden="true">Company<input id="company" name="company" tabindex="-1" autocomplete="off"></label>
+        <button class="btn fill" type="submit" id="send">Send message</button>
+        <p id="status" role="status" aria-live="polite"></p>
+        <p class="small">We use your details only to reply to your message.</p>
+      </form>
+      <p class="tg">Prefer Telegram? <a href={telegram} target="_blank" rel="noopener">Message us at @theblockbites</a></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  declare global { interface Window { va?: (...args: unknown[]) => void } }
+
+  const form = document.getElementById('form') as HTMLFormElement;
+  const status = document.getElementById('status')!;
+  const send = document.getElementById('send') as HTMLButtonElement;
+  const say = (text: string, cls: string) => { status.textContent = text; status.className = cls; };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!form.checkValidity()) { say('Fill in your name, a valid email and a message.', 'err'); form.reportValidity(); return; }
+    send.disabled = true; send.textContent = 'Sending…'; say('', '');
+    const data = new FormData(form);
+    try {
+      const r = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...Object.fromEntries(data), topics: data.getAll('topics') }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || 'Message not sent.');
+      form.reset();
+      say('Message sent. We will reply within 24 hours.', 'ok');
+      window.va?.('event', { name: 'Contact form sent' }); // only defined after analytics consent
+    } catch (err) {
+      say((err instanceof TypeError ? 'Message not sent.' : (err as Error).message) + ' Try again, or write to us on Telegram.', 'err');
+    } finally {
+      send.disabled = false; send.textContent = 'Send message';
+    }
+  });
+</script>
+
+<style>
+.in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+h2{font-size:clamp(40px,6vw,76px);color:var(--blue);margin-bottom:16px}
+.lede{color:var(--soft);max-width:38ch;margin-bottom:24px;font-size:17px}
+.dog{position:relative}
+.dog img{width:100%}
+/* thought-bubble dots, placed over the empty cloud in dog.svg (source 580x448: dots at x 465-500, y 91-101) */
+.think{position:absolute;left:80.2%;top:20.3%;width:5.95%;display:flex;justify-content:space-between}
+.think i{width:27.5%;aspect-ratio:1;border-radius:50%;background:#000;animation:think 1.4s ease-in-out infinite both}
+.think i:nth-child(2){animation-delay:.2s}
+.think i:nth-child(3){animation-delay:.4s}
+@keyframes think{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-70%);opacity:1}}
+form{display:grid;gap:16px}
+fieldset{border:0;margin:0;padding:0}
+legend{font-size:14px;font-weight:600;padding:0;margin-bottom:8px}
+legend span{font-weight:500;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:block}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:999px;font-size:15px;font-weight:600;color:var(--ink);background:#fff}
+.chip input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,textarea{font:16px var(--font);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 16px;min-height:52px;background:#fff;width:100%}
+textarea{min-height:150px;resize:vertical}
+::placeholder{color:#8b93ad}
+input:focus,textarea:focus{outline:none;border-color:var(--blue)}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+form .btn{width:100%}
+form .btn[disabled]{opacity:.6;cursor:wait}
+#status{min-height:1.6em;font-weight:600}
+#status:empty{display:none}
+.ok{color:#127a3d}
+.err{color:#c2272d}
+.small{font-size:13px;color:var(--soft)}
+.tg{margin-top:20px;padding-top:20px;border-top:2px solid var(--sky);font-weight:600}
+.tg a{color:var(--blue);display:inline-block;padding:10px 0}
+@media(max-width:860px){.in{grid-template-columns:minmax(0,1fr)}.dog{max-width:340px}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>

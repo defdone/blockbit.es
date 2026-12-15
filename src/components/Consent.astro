@@ -1,0 +1,48 @@
+---
+import stars from '../assets/stars.svg';
+---
+<div class="consent" id="consent" role="dialog" aria-labelledby="c-title" hidden>
+  <img src={stars.src} alt="" width="56" height="37">
+  <p><b id="c-title">Can we count your visit?</b>We collect anonymous data about visits to improve this site.</p>
+  <div><button class="btn fill" type="button" id="c-yes">Allow</button><button class="btn line" type="button" id="c-no">No thanks</button></div>
+</div>
+
+<script>
+  // Vercel Web Analytics loads only after "Allow". The choice is remembered in localStorage.
+  const KEY = 'bb-analytics';
+  const box = document.getElementById('consent')!;
+  const get = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const put = (v: string) => { try { localStorage.setItem(KEY, v); } catch { /* private mode */ } };
+  const w = window as unknown as { va?: (...a: unknown[]) => void; vaq?: unknown[][] };
+
+  const load = () => {
+    if (document.getElementById('va')) return;
+    w.va = w.va || ((...a: unknown[]) => { (w.vaq = w.vaq || []).push(a); });
+    const s = document.createElement('script');
+    s.id = 'va'; s.defer = true; s.src = '/_vercel/insights/script.js';
+    document.head.appendChild(s);
+  };
+
+  if (get() === 'yes') load(); else if (!get()) box.hidden = false;
+
+  document.getElementById('c-yes')!.addEventListener('click', () => { put('yes'); box.hidden = true; load(); });
+  document.getElementById('c-no')!.addEventListener('click', () => {
+    const loaded = document.getElementById('va');
+    put('no'); box.hidden = true;
+    if (loaded) location.reload(); // drop the already-running script
+  });
+  document.querySelector('[data-privacy]')?.addEventListener('click', () => {
+    box.hidden = false; document.getElementById('c-yes')!.focus();
+  });
+</script>
+
+<style>
+.consent{position:fixed;z-index:20;right:16px;bottom:16px;width:min(420px,calc(100% - 32px));display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 16px;background:#fff;border:2px solid var(--blue);border-radius:24px;padding:20px;box-shadow:0 10px 0 var(--blue)}
+.consent[hidden]{display:none}
+img{width:56px}
+p{font-size:14px;color:var(--soft)}
+b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px}
+div{grid-column:1/-1;display:flex;gap:10px}
+.btn{flex:1;min-height:46px;padding:0 16px}
+@media(max-width:520px),(max-height:500px){.consent{padding:14px;gap:8px 12px;bottom:12px;right:12px;width:min(420px,calc(100% - 24px))}img{display:none}.consent{grid-template-columns:minmax(0,1fr)}b{font-size:16px}}
+</style>

@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import hero from '../assets/hero.png';
+import polygon from '../assets/logos/polygon.svg';
+import casper from '../assets/logos/casper.svg';
+import aws from '../assets/logos/aws.svg';
+import near from '../assets/logos/near.svg';
+import github from '../assets/logos/github.svg';
+
+const logos = [
+  { img: polygon, alt: 'Polygon', w: 28 },
+  { img: casper, alt: 'Casper', w: 48 },
+  { img: aws, alt: 'AWS', w: 28 },
+  { img: near, alt: 'NEAR', w: 28 },
+  { img: github, alt: 'GitHub', w: 50 },
+];
+---
+<section class="band hero" id="home">
+  <div class="in">
+    <div>
+      <h1>Play the future</h1>
+      <p class="lead">We design and build blockchain products, Web3 games and AI agents, then help you grow the community around them.</p>
+      <div class="cta">
+        <a class="btn fill" href="#contact">Start a project</a>
+        <a class="btn line" href="#projects">See our work</a>
+      </div>
+      <div class="trust">
+        <p>We work with</p>
+        <div class="logos">
+          {logos.map(l => <img src={l.img.src} alt={l.alt} width={l.w} height="28">)}
+        </div>
+      </div>
+    </div>
+    <Image class="art" src={hero} widths={[540, 1080]} sizes="(max-width: 599px) 300px, (max-width: 1240px) 45vw, 540px" alt="Astronaut dog with a rocket among planets" loading="eager" fetchpriority="high" />
+  </div>
+</section>
+
+<style>
+.in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
+h1{font-size:clamp(48px,8.6vw,136px);color:var(--blue);letter-spacing:-.045em;line-height:.92}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:32ch;margin-top:24px;color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.trust{margin-top:48px}
+.trust p{font-size:14px;margin:0 0 14px;color:var(--soft)}
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:16px clamp(22px,3vw,36px)}
+.logos img{height:28px;width:auto}
+.art{width:100%;max-width:540px;margin-inline:auto}
+@media(max-width:599px){.in{grid-template-columns:minmax(0,1fr)}.art{order:-1;max-width:300px}h1{font-size:clamp(48px,15vw,72px)}.trust{margin-top:36px}}
+</style>
