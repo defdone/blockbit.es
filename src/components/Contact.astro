@@ -1,10 +1,9 @@
 ---
 import ContactForm from './ContactForm.astro';
 import ContactDog from './ContactDog.astro';
-import { email } from '../data/site.ts';
 ---
 
-<section class="band" id="contact">
+<section class="band contact" id="contact">
   <div class="in">
     <div class="intro">
       <h2>Let’s work together!</h2>
@@ -12,9 +11,6 @@ import { email } from '../data/site.ts';
     </div>
     <div class="main">
       <ContactForm />
-      <p class="tg">
-        Prefer email? <a href={`mailto:${email}`}>Write to us at {email}</a>
-      </p>
     </div>
     <div class="dog">
       <ContactDog />
@@ -23,7 +19,21 @@ import { email } from '../data/site.ts';
 </section>
 
 <style>
-  /* heading over the dog on the left, form alone on the right; the dog sits on the form's baseline */
+  /* The section has no bottom padding: the dog sits right on the footer's top edge,
+     with ink grass growing from that edge in front of its feet. */
+  .contact {
+    position: relative;
+    padding-bottom: 0;
+  }
+  .contact::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 18px;
+    background: url('../assets/grass.svg') repeat-x left bottom / 240px 18px;
+    pointer-events: none;
+  }
+  /* heading over the dog on the left, form alone on the right */
   .in {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -37,10 +47,12 @@ import { email } from '../data/site.ts';
   }
   .main {
     grid-area: main;
+    padding-bottom: clamp(56px, 8vw, 120px);
   }
   .dog {
     grid-area: dog;
     align-self: end;
+    position: relative;
     max-width: 460px;
   }
   h2 {
@@ -54,30 +66,21 @@ import { email } from '../data/site.ts';
     margin-bottom: 24px;
     font-size: 17px;
   }
-  .tg {
-    margin-top: 20px;
-    padding-top: 20px;
-    border-top: 2px solid var(--sky);
-    font-weight: 600;
-  }
-  .tg a {
-    color: var(--blue);
-    display: inline-block;
-    padding: 10px 0;
-  }
+  /* stacked: heading, form, then the dog at the bottom */
   @media (max-width: 860px) {
     .in {
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: none;
-      grid-template-areas: 'dog' 'intro' 'main';
+      grid-template-areas: 'intro' 'main' 'dog';
       row-gap: 24px;
+    }
+    .main {
+      padding-bottom: 0;
     }
     .dog {
       max-width: 300px;
       align-self: auto;
+      margin-top: 24px;
     }
-  }
-  .dog {
-    position: relative;
   }
 </style>

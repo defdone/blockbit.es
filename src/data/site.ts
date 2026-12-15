@@ -26,6 +26,15 @@ export const email = 'hello@blockbit.es';
 export const chains = ['Casper', 'Polygon', 'NEAR', 'Sui'];
 export const chainList = `${chains.join(', ')} and EVM-compatible chains`;
 
+// The page's sections, for the header menu and the footer.
+export const sections = [
+  { href: '#services', label: 'Services' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#process', label: 'How we work' },
+  { href: '#team', label: 'Team' },
+  { href: '#faq', label: 'FAQ' },
+];
+
 export const social = {
   linkedin: 'https://www.linkedin.com/company/blockbites/',
   x: 'https://x.com/thedefdone',

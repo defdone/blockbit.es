@@ -1,31 +1,35 @@
 ---
-import logo from '../assets/logo.svg';
+import wordmark from '../assets/wordmark.svg';
 import linkedin from '../assets/icons/linkedin.svg';
 import x from '../assets/icons/x.svg';
-import { social } from '../data/site.ts';
+import { email, sections, social } from '../data/site.ts';
 
-const links = [
+const links = [...sections, { href: '#contact', label: 'Contact' }];
+const profiles = [
   { href: social.linkedin, label: 'LinkedIn', icon: linkedin },
   { href: social.x, label: 'X', icon: x },
 ];
 ---
 
 <footer>
-  <div class="in">
-    <img class="logo" src={logo.src} alt="Blockbit.es" width="140" height="29" loading="lazy" />
-    <nav aria-label="Footer">
-      <a href="#services">Services</a>
-      <a href="#projects">Projects</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="social">
-      {links.map(l => (
-        <a href={l.href} target="_blank" rel="noopener" aria-label={l.label}>
-          <img src={l.icon.src} alt="" width="20" height="20" />
-        </a>
-      ))}
+  <div class="in info">
+    <div class="reach">
+      <a class="mail" href={`mailto:${email}`}>
+        {email}
+      </a>
+      <div class="social">
+        {profiles.map(p => (
+          <a href={p.href} target="_blank" rel="noopener" aria-label={p.label}>
+            <img src={p.icon.src} alt="" width="20" height="20" />
+          </a>
+        ))}
+      </div>
     </div>
+    <nav aria-label="Footer">
+      {links.map(l => (
+        <a href={l.href}>{l.label}</a>
+      ))}
+    </nav>
     <p class="copy">
       <span>© {new Date().getFullYear()} Blockbit.es</span>
       <button type="button" data-privacy>
@@ -33,40 +37,41 @@ const links = [
       </button>
     </p>
   </div>
+  <!-- the logo, huge, growing out of the bottom edge of the page -->
+  <div class="in mark">
+    <img src={wordmark.src} alt="Blockbit.es" width="3058" height="642" loading="lazy" />
+  </div>
 </footer>
 
 <style>
   footer {
     background: var(--ink);
     color: #fff;
-    padding: 48px max(5vw, 16px) 32px;
+    padding: clamp(72px, 9vw, 128px) max(5vw, 16px) 0;
   }
   footer :focus-visible {
     outline-color: #fff;
   }
-  .in {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 24px;
+  .info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 48px clamp(32px, 6vw, 96px);
+    align-items: start;
   }
-  .logo {
-    width: 140px;
-    filter: invert(1);
+  .reach {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
   }
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 28px;
-    font-weight: 500;
-  }
-  nav a {
+  .mail {
+    font-size: clamp(26px, 3.4vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
     text-decoration: none;
-    padding: 11px 0;
   }
-  nav a:hover {
-    text-decoration: underline;
+  .mail:hover {
+    color: var(--line);
   }
   .social {
     display: flex;
@@ -88,25 +93,75 @@ const links = [
     height: 20px;
     filter: invert(1);
   }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 0 clamp(32px, 4vw, 56px);
+    font-weight: 600;
+  }
+  nav a {
+    padding: 8px 0;
+    text-decoration: none;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
   .copy {
-    width: 100%;
+    grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 8px;
+    padding-top: 20px;
+    border-top: 1px solid rgb(255 255 255/0.15);
     font-size: 14px;
     color: #b7c2e0;
-    border-top: 1px solid rgb(255 255 255/0.15);
-    padding-top: 20px;
   }
   .copy button {
-    background: none;
-    border: 0;
-    padding: 12px 0;
     margin: -12px 0;
+    padding: 12px 0;
+    border: 0;
+    background: none;
     color: inherit;
+    font-size: 14px;
     text-decoration: underline;
     cursor: pointer;
-    font-size: 14px;
+  }
+
+  /* The bottom ~15% of the letters sits below the page edge: the negative margin pulls the box up
+     and the box clips the rest (5.6% of the width is a quarter of the image's height). */
+  .mark {
+    margin-top: clamp(40px, 6vw, 80px);
+    overflow: clip;
+  }
+  .mark img {
+    width: 100%;
+    margin-bottom: -5.6%;
+  }
+  /* It rises out of the ground as the footer scrolls in. Without scroll-driven animations,
+     or with reduced motion, it just stands there. */
+  @supports (view-timeline-name: --mark) {
+    @media (prefers-reduced-motion: no-preference) {
+      .mark {
+        view-timeline: --mark block;
+      }
+      .mark img {
+        animation: rise linear both;
+        animation-timeline: --mark;
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+  @keyframes rise {
+    from {
+      translate: 0 70%;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .info {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
   }
 </style>
