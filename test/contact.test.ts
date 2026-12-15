@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { handleContact } from '../src/lib/contact.ts';
+import { handleContact, allow } from '../src/lib/contact.ts';
 
 const env = { RESEND_API_KEY: 'k', CONTACT_TO: 'a@x.io, b@x.io', CONTACT_FROM: 'Site <site@x.io>' };
 const ok = { name: 'Ann\r\nBcc: evil@x.io', email: 'ann@x.io', message: 'Hi', topics: ['Game', 'hack'] };
@@ -15,7 +15,7 @@ test('rejects bad input', async () => {
 
 test('honeypot skips sending', async () => {
   sent = null;
-  assert.equal((await handleContact({ ...ok, company: 'bot' }, env, send)).status, 200);
+  assert.equal((await handleContact({ ...ok, hp_check: 'bot' }, env, send)).status, 200);
   assert.equal(sent, null);
 });
 
@@ -34,4 +34,25 @@ test('sends mail with reply_to, known topics only, no newlines in subject', asyn
 test('provider failure is a 502', async () => {
   const fail = (async () => new Response('nope', { status: 422 })) as typeof fetch;
   assert.equal((await handleContact(ok, env, fail)).status, 502);
+});
+
+test('rejects addresses that could add recipients or mailto parameters', async () => {
+  for (const email of ['a,b@x.io', 'a@x.io, b@x.io', 'Ann <ann@x.io>', 'a?cc=evil@x.io', '"a"@x.io', 'a@x']) {
+    assert.equal((await handleContact({ ...ok, email }, env, send)).status, 400, email);
+  }
+});
+
+test('html escapes user input and strips control characters', async () => {
+  await handleContact({ ...ok, name: '<img src=x onerror=alert(1)>', message: 'a\u0000b <script>x</script>\r\nnext' }, env, send);
+  assert.ok(!/<script|<img src=x/.test(sent.html));
+  assert.match(sent.html, /&#60;script&#62;x&#60;\/script&#62;<br>next/);
+  assert.ok(sent.text.includes('ab <script>x</script>\nnext'));
+});
+
+test('rate limit: 5 per window per ip', () => {
+  const t = 1_000_000;
+  for (let i = 0; i < 5; i++) assert.ok(allow('1.2.3.4', t + i));
+  assert.ok(!allow('1.2.3.4', t + 10));
+  assert.ok(allow('5.6.7.8', t + 10));
+  assert.ok(allow('1.2.3.4', t + 11 * 60_000));
 });
