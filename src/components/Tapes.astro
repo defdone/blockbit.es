@@ -43,5 +43,11 @@ span{font-weight:800;font-size:clamp(24px,3vw,40px);color:#fff;white-space:nowra
 .o{color:transparent;-webkit-text-stroke:1.5px #fff}
 img{height:clamp(30px,3vw,42px);width:auto}
 @keyframes run{to{transform:translateX(-50%)}}
-@media(max-width:860px){.t0{top:40%}.t1{top:64%}}
+/* Narrow screens: the crossing angle is too flat, so the tapes would cover each other's words.
+   Two separate ribbons with a small tilt instead; the height keeps them apart up to 860px. */
+@media(max-width:860px){
+  .tapes{height:clamp(190px,26vw,230px)}
+  .t0{top:28%;transform:translateY(-50%) rotate(-2.5deg);box-shadow:none}
+  .t1{top:72%;transform:translateY(-50%) rotate(2.5deg)}
+}
 </style>
