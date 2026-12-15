@@ -5,11 +5,10 @@ import { faq } from '../data/site.ts';
   <div class="in">
     <div>
       <h2>Questions before you write</h2>
-      {faq.sample && <p class="sample">Sample answers, confirm before launch.</p>}
     </div>
     <div class="list">
-      {faq.items.map(f => (
-        <details>
+      {faq.items.map((f, i) => (
+        <details name="faq" open={i === 0}>
           <summary>{f.q}</summary>
           <p>{f.a}</p>
         </details>
@@ -17,6 +16,30 @@ import { faq } from '../data/site.ts';
     </div>
   </div>
 </section>
+
+<script>
+  // Only one answer is open at a time (details name="faq"), so reserve room for the tallest one:
+  // switching questions then never moves the sections below.
+  const list = document.querySelector<HTMLElement>('#faq .list')!;
+  const items = [...list.querySelectorAll('details')];
+  const fit = () => {
+    const open = items.find(d => d.open);
+    list.style.minHeight = '';
+    let max = 0;
+    for (const d of items) { d.open = true; max = Math.max(max, list.offsetHeight); d.open = false; }
+    if (open) open.open = true;
+    list.style.minHeight = `${max}px`;
+  };
+  // Keep one answer open, so the reserved room is never just an empty gap.
+  list.addEventListener('click', e => {
+    const s = (e.target as HTMLElement).closest('summary');
+    if (s && (s.parentElement as HTMLDetailsElement).open) e.preventDefault();
+  });
+  fit();
+  document.fonts.ready.then(fit);
+  let w = innerWidth; // mobile URL bar fires resize on scroll: refit only when the width changes
+  addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; fit(); } });
+</script>
 
 <style>
 .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,80px);align-items:start}

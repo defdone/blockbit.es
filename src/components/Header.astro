@@ -1,5 +1,14 @@
 ---
 import logo from '../assets/logo.svg';
+import { email } from '../data/site.ts';
+
+const menu = [
+  { href: '#services', label: 'Services' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#process', label: 'How we work' },
+  { href: '#team', label: 'Team' },
+  { href: '#faq', label: 'FAQ' },
+];
 ---
 <header>
   <div class="in">
@@ -8,9 +17,35 @@ import logo from '../assets/logo.svg';
       <a href="#services">Services</a>
       <a href="#projects">Projects</a>
       <a class="btn fill" href="#contact">Contact</a>
+      <button class="icon burger" type="button" popovertarget="menu" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
+      </button>
     </nav>
   </div>
 </header>
+
+<!-- Phone menu: native popover gives Esc and focus handling for free -->
+<div id="menu" popover>
+  <div class="in">
+    <span class="home"><img class="logo" src={logo.src} alt="" width="150" height="31"></span>
+    <button class="icon" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+    </button>
+  </div>
+  <nav class="links" aria-label="Menu">
+    {menu.map(m => <a href={m.href}>{m.label}</a>)}
+  </nav>
+  <div class="end">
+    <a class="btn fill" href="#contact">Start a project</a>
+    <a class="mail" href={`mailto:${email}`}>{email}</a>
+  </div>
+</div>
+
+<script>
+  // Close the menu when a link is followed.
+  const menu = document.getElementById('menu')!;
+  menu.addEventListener('click', e => { if ((e.target as Element).closest('a')) menu.hidePopover(); });
+</script>
 
 <style>
 header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
@@ -21,5 +56,30 @@ nav{display:flex;align-items:center;gap:clamp(12px,3vw,32px);font-weight:600;fon
 nav a:not(.btn){text-decoration:none;padding:12px 0}
 nav a:not(.btn):hover{color:var(--blue)}
 .btn{min-height:44px;padding:0 20px;font-size:15px}
-@media(max-width:520px){nav{font-size:14px}.btn{padding:0 14px;font-size:14px}nav a:first-child{display:none}}
+.icon{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--sky);color:var(--blue);cursor:pointer}
+.icon path{stroke:currentColor;stroke-width:2.2;stroke-linecap:round;fill:none}
+.burger{display:none}
+
+#menu{inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0 0 max(24px,env(safe-area-inset-bottom));border:0;background:#fff;color:var(--ink)}
+/* top row copies the header box exactly, so the logo and the menu button never move */
+#menu .in{width:100%;border-bottom:1px solid var(--line)}
+/* fade in and out (allow-discrete keeps it painted while closing), links slide a little */
+/* z-index: Safari has no `overlay` transition, so while fading out the menu has already left the top layer */
+#menu{z-index:30;opacity:0;transition:opacity .25s ease,display .25s allow-discrete,overlay .25s allow-discrete}
+#menu:popover-open{display:flex;flex-direction:column;opacity:1}
+#menu .links,#menu .end{transform:translateY(-16px);transition:transform .25s ease}
+#menu:popover-open .links,#menu:popover-open .end{transform:none}
+@starting-style{
+  #menu:popover-open{opacity:0}
+  #menu:popover-open .links,#menu:popover-open .end{transform:translateY(-16px)}
+}
+@media(prefers-reduced-motion:reduce){#menu,#menu .links,#menu .end{transition:none}}
+.links{flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,16px)}
+.links a:not(.btn){padding:14px 0;font-size:clamp(28px,8vw,40px);font-weight:800;letter-spacing:-.02em;color:var(--blue);border-bottom:2px solid var(--sky)}
+.end{margin-top:auto;display:grid;gap:12px;padding:24px max(5vw,16px) 0;text-align:center}
+.end .btn{min-height:52px;font-size:16px}
+.mail{color:var(--soft);font-weight:600;padding:8px 0}
+:global(body:has(#menu:popover-open)){overflow:hidden}
+
+@media(max-width:600px){header nav a:not(.btn){display:none}.burger{display:grid}nav{gap:10px}.btn{padding:0 18px}}
 </style>

@@ -60,7 +60,6 @@ export const projects = [
 ];
 
 export const process = {
-  sample: true,
   steps: [
     { title: 'Intro call', text: 'A 30-minute call about your idea, audience and deadline. No preparation needed.' },
     { title: 'Scope and quote', text: 'We write down what we will build, how long it takes and what it costs.' },
@@ -73,20 +72,18 @@ export const team = {
   sample: true,
   people: [
     { name: 'Name Surname', role: 'Founder, blockchain lead', img: service1 },
-    { name: 'Name Surname', role: 'Game designer', img: service4 },
-    { name: 'Name Surname', role: 'AI engineer', img: service2 },
+    { name: 'Name Surname', role: 'Project engineer', img: service2 },
     { name: 'Name Surname', role: 'Community manager', img: service3 },
   ],
 };
 
 export const faq = {
-  sample: true,
   items: [
     { q: 'How much does a project cost?', a: 'It depends on the scope. After the intro call we send a fixed quote, so you know the cost before any work starts.' },
     { q: 'How long does it take?', a: 'A smart contract or landing page takes a few weeks. A full game or platform takes a few months. The quote includes a timeline.' },
-    { q: 'Which blockchains do you work with?', a: 'Casper, Polygon, NEAR and EVM-compatible chains. Ask us about others.' },
+    { q: 'Which blockchains do you work with?', a: 'Casper, Polygon, NEAR, Sui and EVM-compatible chains. Ask us about others.' },
     { q: 'Do you audit smart contracts?', a: 'We test every contract we write and can coordinate an external audit before launch.' },
     { q: 'Can you take over an existing project?', a: 'Yes. We start with a review of the code and product, then propose next steps.' },
-    { q: 'Do you accept crypto payments?', a: 'Yes, we accept stablecoins as well as bank transfers.' },
+    { q: 'Do you accept crypto payments?', a: 'Yes. Every project runs on a signed contract with invoices for each milestone, and you can pay them in stablecoins or by regular bank transfer.' },
   ],
 };

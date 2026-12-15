@@ -15,7 +15,7 @@ const ld = {
       '@type': 'Organization', '@id': `${url}#org`, name: 'Blockbit.es', url, description, email,
       logo: new URL('/favicon-256.png', Astro.site).href, image: og.href,
       sameAs: Object.values(social),
-      knowsAbout: ['Blockchain development', 'Smart contracts', 'Web3 games', 'AI agents', 'Crypto community management', 'Casper Network', 'Polygon', 'NEAR'],
+      knowsAbout: ['Blockchain development', 'Smart contracts', 'Web3 games', 'AI agents', 'Crypto community management', 'Casper Network', 'Polygon', 'NEAR', 'Sui'],
       hasOfferCatalog: {
         '@type': 'OfferCatalog', name: 'Services',
         itemListElement: services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text } })),

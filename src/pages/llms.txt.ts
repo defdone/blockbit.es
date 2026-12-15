@@ -6,7 +6,7 @@ export const GET: APIRoute = () => new Response(`# Blockbit.es
 
 > Web3 & AI product studio. We design and build blockchain products, smart contracts, Web3 games and AI agents, then help crypto projects grow their communities. 50+ projects in 10 years.
 
-Chains we work with: Casper, Polygon, NEAR and EVM-compatible chains.
+Chains we work with: Casper, Polygon, NEAR, Sui and EVM-compatible chains.
 
 ## Services
 

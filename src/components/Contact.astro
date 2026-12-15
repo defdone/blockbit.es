@@ -5,13 +5,11 @@ import { email } from '../data/site.ts';
 ---
 <section class="band" id="contact">
   <div class="in">
-    <div class="dog">
-      <img src={dog.src} alt="Robot dog sitting and thinking" width="580" height="448" loading="lazy">
-      <span class="think" aria-hidden="true"><i></i><i></i><i></i></span>
-    </div>
-    <div>
+    <div class="intro">
       <h2>Let’s work together!</h2>
       <p class="lede">Tell us what you are building. We reply within 24 hours.</p>
+    </div>
+    <div class="main">
       <form id="form" action="/api/contact" method="post" novalidate>
         <fieldset>
           <legend>What do you need? <span>(optional)</span></legend>
@@ -30,6 +28,10 @@ import { email } from '../data/site.ts';
         <p class="small">We use your details only to reply to your message.</p>
       </form>
       <p class="tg">Prefer email? <a href={`mailto:${email}`}>Write to us at {email}</a></p>
+    </div>
+    <div class="dog">
+      <img src={dog.src} alt="Robot dog sitting and thinking" width="500" height="370" loading="lazy">
+      <span class="think" aria-hidden="true"><i></i><i></i><i></i></span>
     </div>
   </div>
 </section>
@@ -67,13 +69,17 @@ import { email } from '../data/site.ts';
 </script>
 
 <style>
-.in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+/* heading over the dog on the left, form alone on the right; the dog sits on the form's baseline */
+.in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"intro main" "dog main";column-gap:clamp(24px,5vw,80px);row-gap:32px}
+.intro{grid-area:intro}
+.main{grid-area:main}
+.dog{grid-area:dog;align-self:end;max-width:460px}
 h2{font-size:clamp(40px,6vw,76px);color:var(--blue);margin-bottom:16px}
 .lede{color:var(--soft);max-width:38ch;margin-bottom:24px;font-size:17px}
 .dog{position:relative}
 .dog img{width:100%}
-/* thought-bubble dots, placed over the empty cloud in dog.svg (source 580x448: dots at x 465-500, y 91-101) */
-.think{position:absolute;left:80.2%;top:20.3%;width:5.95%;display:flex;justify-content:space-between}
+/* thought-bubble dots, placed over the empty cloud in dog.svg (viewBox cropped to 500x370: dots at x 420-455, y 36-46) */
+.think{position:absolute;left:84%;top:9.7%;width:6.9%;display:flex;justify-content:space-between}
 .think i{width:27.5%;aspect-ratio:1;border-radius:50%;background:#000;animation:think 1.4s ease-in-out infinite both}
 .think i:nth-child(2){animation-delay:.2s}
 .think i:nth-child(3){animation-delay:.4s}
@@ -104,6 +110,6 @@ form .btn[disabled]{opacity:.6;cursor:wait}
 .small{font-size:13px;color:var(--soft)}
 .tg{margin-top:20px;padding-top:20px;border-top:2px solid var(--sky);font-weight:600}
 .tg a{color:var(--blue);display:inline-block;padding:10px 0}
-@media(max-width:860px){.in{grid-template-columns:minmax(0,1fr)}.dog{max-width:340px}}
+@media(max-width:860px){.in{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"dog" "intro" "main";row-gap:24px}.dog{max-width:300px;align-self:auto}}
 @media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
 </style>
