@@ -32,12 +32,14 @@ const menu = [
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
     </button>
   </div>
-  <nav class="links" aria-label="Menu">
-    {menu.map(m => <a href={m.href}>{m.label}</a>)}
-  </nav>
-  <div class="end">
-    <a class="btn fill" href="#contact">Start a project</a>
-    <a class="mail" href={`mailto:${email}`}>{email}</a>
+  <div class="sheet">
+    <nav class="links" aria-label="Menu">
+      {menu.map(m => <a href={m.href}>{m.label}</a>)}
+    </nav>
+    <div class="end">
+      <a class="btn fill" href="#contact">Start a project</a>
+      <a class="mail" href={`mailto:${email}`}>{email}</a>
+    </div>
   </div>
 </div>
 
@@ -60,20 +62,17 @@ nav a:not(.btn):hover{color:var(--blue)}
 .icon path{stroke:currentColor;stroke-width:2.2;stroke-linecap:round;fill:none}
 .burger{display:none}
 
-#menu{inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0 0 max(24px,env(safe-area-inset-bottom));border:0;background:#fff;color:var(--ink)}
+#menu{flex-direction:column;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--ink)}
 /* top row copies the header box exactly, so the logo and the menu button never move */
-#menu .in{width:100%;border-bottom:1px solid var(--line)}
-/* fade in and out (allow-discrete keeps it painted while closing), links slide a little */
-/* z-index: Safari has no `overlay` transition, so while fading out the menu has already left the top layer */
-#menu{z-index:30;opacity:0;transition:opacity .25s ease,display .25s allow-discrete,overlay .25s allow-discrete}
-#menu:popover-open{display:flex;flex-direction:column;opacity:1}
-#menu .links,#menu .end{transform:translateY(-16px);transition:transform .25s ease}
-#menu:popover-open .links,#menu:popover-open .end{transform:none}
-@starting-style{
-  #menu:popover-open{opacity:0}
-  #menu:popover-open .links,#menu:popover-open .end{transform:translateY(-16px)}
-}
-@media(prefers-reduced-motion:reduce){#menu,#menu .links,#menu .end{transition:none}}
+#menu .in{width:100%;border-bottom:1px solid var(--line);background:#fff}
+/* the top row stays put; the sheet below drops down from under it and rolls back up on close.
+   allow-discrete keeps the menu painted while the sheet closes. */
+#menu{z-index:30;transition:display .3s allow-discrete,overlay .3s allow-discrete} /* z-index: Safari has no `overlay` transition and drops the menu from the top layer while it closes */
+#menu:popover-open{display:flex}
+.sheet{flex:1;display:flex;flex-direction:column;background:#fff;padding-bottom:max(24px,env(safe-area-inset-bottom));clip-path:inset(0 0 100% 0);transition:clip-path .3s cubic-bezier(.3,.7,.2,1)}
+#menu:popover-open .sheet{clip-path:inset(0)}
+@starting-style{#menu:popover-open .sheet{clip-path:inset(0 0 100% 0)}}
+@media(prefers-reduced-motion:reduce){#menu,.sheet{transition:none}}
 .links{flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,16px)}
 .links a:not(.btn){padding:14px 0;font-size:clamp(28px,8vw,40px);font-weight:800;letter-spacing:-.02em;color:var(--blue);border-bottom:2px solid var(--sky)}
 .end{margin-top:auto;display:grid;gap:12px;padding:24px max(5vw,16px) 0;text-align:center}
