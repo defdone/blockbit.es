@@ -1,88 +1,43 @@
 ---
+import Seo from '../components/Seo.astro';
 import Consent from '../components/Consent.astro';
-import { email, social, services } from '../data/site.ts';
-
-const title = 'Blockbit | Onchain & AI builders';
-const description = 'Web3 & AI product studio. We build blockchain apps, smart contracts, Web3 games and AI agents for crypto projects, and grow their communities.';
-const url = new URL('/', Astro.site).href;
-const og = new URL('/og.png', Astro.site);
-// Structured data for search engines and AI agents.
-const ld = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    { '@type': 'WebSite', '@id': `${url}#website`, url, name: 'Blockbit.es', publisher: { '@id': `${url}#org` } },
-    {
-      '@type': 'Organization', '@id': `${url}#org`, name: 'Blockbit.es', url, description, email,
-      logo: new URL('/favicon-256.png', Astro.site).href, image: og.href,
-      sameAs: Object.values(social),
-      knowsAbout: ['Blockchain development', 'Smart contracts', 'Web3 games', 'AI agents', 'Crypto community management', 'Casper Network', 'Polygon', 'NEAR', 'Sui'],
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog', name: 'Services',
-        itemListElement: services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text } })),
-      },
-    },
-  ],
-};
+import '../styles/global.css';
 ---
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title}</title>
-  <meta name="description" content={description}>
-  <link rel="canonical" href={url}>
-  <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM summary">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#185ef7">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Blockbit.es">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:url" content={url}>
-  <meta property="og:title" content={title}>
-  <meta property="og:description" content={description}>
-  <meta property="og:image" content={og}>
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content={title}>
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content={'@' + social.x.split('/').pop()}>
-  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <link rel="icon" href="/favicon-32.png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/favicon-256.png">
-  <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <slot name="head" />
-</head>
-<body>
-  <slot />
-  <Consent />
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo />
+    <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <slot />
+    <Consent />
+  </body>
 </html>
 
-<style is:global>
-@font-face{font-family:Montserrat;src:url(/fonts/montserrat-latin.woff2) format('woff2');font-weight:400 800;font-display:swap}
-/* metric-matched fallback so text doesn't jump when the webfont arrives */
-@font-face{font-family:'Montserrat Fallback';src:local('Arial');size-adjust:112.83%;ascent-override:85.79%;descent-override:22.25%;line-gap-override:0%}
-:root{color-scheme:light;--blue:#185ef7;--deep:#0e48c6;--ink:#0f1a3d;--soft:#4a5577;--sky:#eef3ff;--line:#c9d8ff;--w:1240px;--font:Montserrat,'Montserrat Fallback',system-ui,sans-serif}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 var(--font);overflow-x:clip;-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
-img{max-width:100%;height:auto;display:block}
-a{color:inherit}
-button{font:inherit;color:inherit}
-h1,h2,h3{margin:0;font-weight:800;line-height:1.05;letter-spacing:-.02em}
-p{margin:0}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
-.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
-.in{max-width:var(--w);margin:0 auto}
-.head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:clamp(32px,4vw,56px)}
-.head h2{font-size:clamp(40px,6vw,76px);color:var(--blue)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font:600 16px var(--font);text-decoration:none;border:2px solid var(--blue);cursor:pointer;white-space:nowrap}
-.btn.fill{background:var(--blue);color:#fff}
-.btn.fill:hover{background:var(--deep);border-color:var(--deep)}
-.btn.line{background:#fff;color:var(--blue)}
-.btn.line:hover{background:var(--sky)}
-.sample{margin-top:20px;font-size:13px;font-style:italic;opacity:.75}
-@media(max-width:520px){.head{flex-wrap:wrap}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important}}
-</style>
+<script>
+  // In-page links scroll to their section without putting #section in the address bar.
+  // The hrefs stay "#…", so the links still work without JS.
+  const go = (id: string) => {
+    const t = document.getElementById(id);
+    if (!t) return false;
+    t.scrollIntoView(); // smooth via CSS scroll-behavior (instant with reduced motion), lands under the header via scroll-padding
+    t.tabIndex = -1;
+    t.focus({ preventScroll: true }); // keyboard users carry on from the section, as with a real anchor jump
+    return true;
+  };
+  document.addEventListener('click', e => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+    if (a && go(a.hash.slice(1))) e.preventDefault();
+  });
+  // Arriving with a hash (e.g. the /projects redirect): drop it from the URL and scroll there ourselves.
+  if (location.hash) {
+    const id = decodeURIComponent(location.hash.slice(1));
+    history.replaceState(null, '', location.pathname + location.search);
+    addEventListener('load', () => go(id), { once: true });
+  }
+</script>

@@ -14,16 +14,25 @@ import Footer from '../components/Footer.astro';
 import stars from '../assets/stars.svg';
 import gamepad from '../assets/gamepad.svg';
 ---
+
 <Base>
   <Header />
   <main>
     <Hero />
     <Tapes />
     <Services />
-    <CtaBand title="Not sure which service you need?" text="Tell us the idea and we will suggest the scope." img={stars} />
+    <CtaBand
+      title="Not sure which service you need?"
+      text="Tell us the idea and we will suggest the scope."
+      img={stars}
+    />
     <Work />
     <div class="gap"></div>
-    <CtaBand title="Planning something similar?" text="Games, staking, explorers: send us a short brief and we will reply within 24 hours." img={gamepad} />
+    <CtaBand
+      title="Planning something similar?"
+      text="Games, staking, explorers: send us a short brief and we will reply within 24 hours."
+      img={gamepad}
+    />
     <Process />
     <Team />
     <Faq />
@@ -32,4 +41,8 @@ import gamepad from '../assets/gamepad.svg';
   <Footer />
 </Base>
 
-<style>.gap{height:clamp(56px,8vw,120px)}</style>
+<style>
+  .gap {
+    height: clamp(56px, 8vw, 120px);
+  }
+</style>

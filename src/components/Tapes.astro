@@ -11,6 +11,7 @@ const icons = [gamepad.src, stars.src];
 // so the loop is seamless. The gap sits after every item, the last one included, to keep the groups equal.
 const group = (words: string[]) => [...words, ...words];
 ---
+
 <div class="tapes" aria-hidden="true">
   {tapes.map((words, t) => (
     <div class={`tape t${t}`}>
@@ -20,7 +21,7 @@ const group = (words: string[]) => [...words, ...words];
             {group(words).map((w, i) => (
               <Fragment>
                 <span class={i % 2 ? 'o' : ''}>{w}</span>
-                <img src={icons[i % 2]} alt="" width="40" height="36">
+                <img src={icons[i % 2]} alt="" width="40" height="36" />
               </Fragment>
             ))}
           </div>
@@ -31,22 +32,78 @@ const group = (words: string[]) => [...words, ...words];
 </div>
 
 <style>
-.tapes{position:relative;height:clamp(170px,19vw,270px);overflow:hidden;contain:paint}
-.tape{position:absolute;left:-5%;width:110%;top:50%;padding:clamp(10px,1.2vw,16px) 0;overflow:hidden}
-.t0{background:var(--blue);transform:translateY(-50%) rotate(-4deg);z-index:2;box-shadow:0 8px 0 rgb(15 26 61/.15)}
-.t1{background:var(--ink);transform:translateY(-50%) rotate(3.5deg)}
-.track{display:flex;width:max-content;animation:run 50s linear infinite;will-change:transform}
-.group{--gap:clamp(20px,2.4vw,36px);display:flex;align-items:center;gap:var(--gap);padding-right:var(--gap)}
-.t1 .track{animation-direction:reverse;animation-duration:60s}
-span{font-weight:800;font-size:clamp(24px,3vw,40px);color:#fff;white-space:nowrap;letter-spacing:-.02em}
-.o{color:transparent;-webkit-text-stroke:1.5px #fff}
-img{height:clamp(30px,3vw,42px);width:auto}
-@keyframes run{to{transform:translateX(-50%)}}
-/* Narrow screens: the desktop angles are too flat to cross visibly (the tapes just stack),
-   so steepen them; they still cross in the middle and spread apart toward the edges. */
-@media(max-width:860px){
-  .tapes{height:clamp(190px,30vw,260px)}
-  .t0{transform:translateY(-50%) rotate(-10deg)}
-  .t1{transform:translateY(-50%) rotate(10deg)}
-}
+  .tapes {
+    position: relative;
+    height: clamp(170px, 19vw, 270px);
+    overflow: hidden;
+    contain: paint;
+  }
+  .tape {
+    position: absolute;
+    left: -5%;
+    width: 110%;
+    top: 50%;
+    padding: clamp(10px, 1.2vw, 16px) 0;
+    overflow: hidden;
+  }
+  .t0 {
+    background: var(--blue);
+    transform: translateY(-50%) rotate(-4deg);
+    z-index: 2;
+    box-shadow: 0 8px 0 rgb(15 26 61/0.15);
+  }
+  .t1 {
+    background: var(--ink);
+    transform: translateY(-50%) rotate(3.5deg);
+  }
+  .track {
+    display: flex;
+    width: max-content;
+    animation: run 50s linear infinite;
+    will-change: transform;
+  }
+  .group {
+    --gap: clamp(20px, 2.4vw, 36px);
+    display: flex;
+    align-items: center;
+    gap: var(--gap);
+    padding-right: var(--gap);
+  }
+  .t1 .track {
+    animation-direction: reverse;
+    animation-duration: 60s;
+  }
+  span {
+    font-weight: 800;
+    font-size: clamp(24px, 3vw, 40px);
+    color: #fff;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+  }
+  .o {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #fff;
+  }
+  img {
+    height: clamp(30px, 3vw, 42px);
+    width: auto;
+  }
+  @keyframes run {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  /* Narrow screens: the desktop angles are too flat to cross visibly (the tapes just stack),
+     so steepen them; they still cross in the middle and spread apart toward the edges. */
+  @media (max-width: 860px) {
+    .tapes {
+      height: clamp(190px, 30vw, 260px);
+    }
+    .t0 {
+      transform: translateY(-50%) rotate(-10deg);
+    }
+    .t1 {
+      transform: translateY(-50%) rotate(10deg);
+    }
+  }
 </style>

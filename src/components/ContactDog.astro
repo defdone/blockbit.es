@@ -1,0 +1,106 @@
+---
+// The robot dog next to the form. When a message goes out (the form's `contact-sent` event) its thought bubble
+// shows a tick for a few seconds.
+import dog from '../assets/dog.svg';
+---
+
+<div class="pup">
+  <div class="sit">
+    <img src={dog.src} alt="Robot dog sitting and thinking" width="500" height="370" loading="lazy" />
+    <span class="think" aria-hidden="true">
+      <span class="dots">
+        <i></i>
+        <i></i>
+        <i></i>
+      </span>
+      <svg viewBox="0 0 24 24">
+        <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+      </svg>
+    </span>
+  </div>
+</div>
+
+<script>
+  const pup = document.querySelector<HTMLElement>('.pup')!;
+  let timer: ReturnType<typeof setTimeout>;
+  document.addEventListener('contact-sent', () => {
+    clearTimeout(timer);
+    pup.classList.add('trip');
+    timer = setTimeout(() => pup.classList.remove('trip'), 5_000);
+  });
+</script>
+
+<style>
+  img {
+    width: 100%;
+  }
+  /* thought-bubble dots, placed over the empty cloud in dog.svg (viewBox cropped to 500x370: dots at x 420-455, y 36-46) */
+  .think {
+    position: absolute;
+    left: 84%;
+    top: 9.7%;
+    width: 6.9%;
+    display: flex;
+    justify-content: space-between;
+  }
+  .think i {
+    width: 27.5%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #000;
+    animation: think 1.4s ease-in-out infinite both;
+  }
+  .think i:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .think i:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+  @keyframes think {
+    0%,
+    60%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.35;
+    }
+    30% {
+      transform: translateY(-70%);
+      opacity: 1;
+    }
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+  }
+  .pup,
+  .sit {
+    position: relative;
+  }
+  .dots {
+    display: contents;
+  }
+  /* the tick that replaces the dots once the dog is back */
+  .think svg {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 115%;
+    translate: -50% -62%;
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .trip .dots {
+    visibility: hidden;
+  }
+  .trip .think svg {
+    display: block;
+    animation: pop 0.4s 0.3s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  }
+</style>

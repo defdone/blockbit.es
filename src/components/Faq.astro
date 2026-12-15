@@ -1,13 +1,14 @@
 ---
 import { faq } from '../data/site.ts';
 ---
+
 <section class="band" id="faq">
-  <div class="in">
+  <div class="in split">
     <div>
       <h2>Questions before you write</h2>
     </div>
     <div class="list">
-      {faq.items.map((f, i) => (
+      {faq.map((f, i) => (
         <details name="faq" open={i === 0}>
           <summary>{f.q}</summary>
           <p>{f.a}</p>
@@ -26,7 +27,11 @@ import { faq } from '../data/site.ts';
     const open = items.find(d => d.open);
     list.style.minHeight = '';
     let max = 0;
-    for (const d of items) { d.open = true; max = Math.max(max, list.offsetHeight); d.open = false; }
+    for (const d of items) {
+      d.open = true;
+      max = Math.max(max, list.offsetHeight);
+      d.open = false;
+    }
     if (open) open.open = true;
     list.style.minHeight = `${max}px`;
   };
@@ -38,18 +43,55 @@ import { faq } from '../data/site.ts';
   fit();
   document.fonts.ready.then(fit);
   let w = innerWidth; // mobile URL bar fires resize on scroll: refit only when the width changes
-  addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; fit(); } });
+  addEventListener('resize', () => {
+    if (innerWidth !== w) {
+      w = innerWidth;
+      fit();
+    }
+  });
 </script>
 
 <style>
-.in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,80px);align-items:start}
-h2{font-size:clamp(36px,4.6vw,60px);color:var(--blue)}
-.list{border-top:2px solid var(--blue)}
-details{border-bottom:2px solid var(--blue)}
-summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 4px;font-weight:700;font-size:clamp(17px,1.6vw,20px);cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--sky);color:var(--blue);font-size:22px;font-weight:600;transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 4px 22px;color:var(--soft);max-width:60ch}
-@media(max-width:860px){.in{grid-template-columns:minmax(0,1fr)}}
+  .list {
+    border-top: 2px solid var(--blue);
+  }
+  details {
+    border-bottom: 2px solid var(--blue);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 4px;
+    font-weight: 700;
+    font-size: clamp(17px, 1.6vw, 20px);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--sky);
+    color: var(--blue);
+    font-size: 22px;
+    font-weight: 600;
+    transition: transform 0.2s;
+  }
+  details[open] summary::after {
+    transform: rotate(45deg);
+  }
+  details p {
+    padding: 0 4px 22px;
+    color: var(--soft);
+    max-width: 60ch;
+  }
 </style>

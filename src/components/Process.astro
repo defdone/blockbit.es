@@ -1,15 +1,26 @@
 ---
-import { process } from '../data/site.ts';
+import { steps } from '../data/site.ts';
 ---
+
 <section class="band" id="process">
-  <div class="in">
-    <div class="head"><h2>How we work</h2></div>
+  <div class="in split">
+    <div class="intro">
+      <h2>How we work</h2>
+      <p>
+        Regular calls, written decisions and a working demo every two weeks, so you always know where the project
+        stands.
+      </p>
+    </div>
     <ol>
-      {process.steps.map((s, i) => (
+      {steps.map((s, i) => (
         <li>
           <span class="n">{i + 1}</span>
-          <h3>{s.title}</h3>
-          <p>{s.text}</p>
+          {i < steps.length - 1 && <i class="line" aria-hidden="true" />}
+          <div>
+            <h3>{s.title}</h3>
+            <p class="time">{s.time}</p>
+            <p>{s.text}</p>
+          </div>
         </li>
       ))}
     </ol>
@@ -17,16 +28,132 @@ import { process } from '../data/site.ts';
 </section>
 
 <style>
-ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
-li{position:relative}
-li:not(:last-child)::after{content:"";position:absolute;top:28px;left:72px;right:-24px;border-top:3px dashed var(--line)}
-.n{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;font-size:22px;font-weight:800;box-shadow:0 5px 0 var(--deep);margin-bottom:20px}
-h3{font-size:22px;color:var(--ink);margin-bottom:8px}
-p{color:var(--soft)}
-@media(max-width:860px){
-  ol{grid-template-columns:minmax(0,1fr);gap:28px}
-  li{padding-left:80px}
-  .n{position:absolute;left:0;top:0}
-  li:not(:last-child)::after{top:68px;bottom:-24px;left:27px;right:auto;border-top:0;border-left:3px dashed var(--line)}
-}
+  .intro {
+    position: sticky;
+    top: calc(var(--hh) + 40px);
+  }
+  .intro p {
+    margin-top: 20px;
+    max-width: 36ch;
+    color: var(--soft);
+    font-size: 17px;
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    --c: 56px; /* circle size */
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--c) minmax(0, 1fr);
+    column-gap: 24px;
+    padding-bottom: 40px;
+  }
+  li:last-child {
+    padding-bottom: 0;
+  }
+  /* the dashed line from this step's circle down to the next one, with a blue line that draws over it
+     (a real element: Chrome does not run view-timeline animations on ::after) */
+  li:not(:last-child)::before,
+  .line {
+    content: '';
+    position: absolute;
+    top: calc(var(--c) + 12px);
+    bottom: 6px;
+    left: calc(var(--c) / 2 - 1.5px);
+    border-left: 3px dashed var(--line);
+  }
+  .line {
+    border-left: 3px solid var(--blue);
+    border-radius: 2px;
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  .n {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: var(--c);
+    height: var(--c);
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    font-size: 22px;
+    font-weight: 800;
+    box-shadow: 0 5px 0 var(--deep);
+  }
+  h3 {
+    font-size: 22px;
+    color: var(--ink);
+    padding-top: 13px;
+  }
+  .time {
+    margin: 4px 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--blue);
+  }
+  li p:not(.time) {
+    color: var(--soft);
+    max-width: 56ch;
+  }
+
+  /* Scroll-linked: a blue line draws down the timeline as you scroll and each circle fills when the line reaches it.
+     Each step is its own view timeline, narrowed to the top 60% of the screen. Where scroll-driven animations
+     are not supported, or with reduced motion, everything is shown filled, as above. */
+  @supports (view-timeline-name: --step) {
+    @media (prefers-reduced-motion: no-preference) {
+      li {
+        view-timeline: --step block;
+        view-timeline-inset: 0 40%;
+      }
+      .line {
+        animation: step-line linear both;
+        animation-timeline: --step;
+        animation-range: entry 0% entry 100%;
+      }
+      .n {
+        animation: step-reach linear both;
+        animation-timeline: --step;
+        animation-range: entry 0% entry 12%;
+      }
+    }
+  }
+  @keyframes step-line {
+    to {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes step-reach {
+    from {
+      background: #fff;
+      color: var(--blue);
+      box-shadow:
+        inset 0 0 0 3px var(--line),
+        0 5px 0 var(--line);
+    }
+  }
+
+  @media (max-width: 860px) {
+    .intro {
+      position: static;
+    }
+  }
+  @media (max-width: 520px) {
+    li {
+      --c: 48px;
+      column-gap: 18px;
+      padding-bottom: 32px;
+    }
+    .n {
+      font-size: 19px;
+    }
+    h3 {
+      font-size: 20px;
+      padding-top: 10px;
+    }
+  }
 </style>
