@@ -13,12 +13,11 @@ import swiss2 from '../assets/projects/swiss-2.png';
 import casper1 from '../assets/projects/casper-1.png';
 import casper2 from '../assets/projects/casper-2.png';
 
-export const telegram = 'https://t.me/theblockbites';
+export const email = 'hello@blockbit.es';
 
 export const social = {
   linkedin: 'https://www.linkedin.com/company/blockbites/',
-  x: 'https://x.com/theblockbites',
-  telegram,
+  x: 'https://x.com/thedefdone',
 };
 
 export const services = [
