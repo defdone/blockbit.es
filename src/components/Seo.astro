@@ -2,6 +2,7 @@
 // Head tags for search engines, social previews and AI agents.
 import { site, email, social, services, chains } from '../data/site.ts';
 
+const { title = site.title } = Astro.props;
 const url = new URL('/', Astro.site).href;
 const og = new URL('/og.png', Astro.site).href;
 const ld = {
@@ -39,7 +40,7 @@ const ld = {
 };
 ---
 
-<title>{site.title}</title>
+<title>{title}</title>
 <meta name="description" content={site.description} />
 <link rel="canonical" href={url} />
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM summary" />

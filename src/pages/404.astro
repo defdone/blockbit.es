@@ -1,0 +1,66 @@
+---
+// Prerendered, so Vercel serves unknown URLs (bot scans included) from this file instead of starting the function.
+import Base from '../layouts/Base.astro';
+import logo from '../assets/logo.svg';
+import dog from '../assets/dog.svg';
+import grass from '../assets/grass.svg';
+---
+
+<Base title="Page not found | Blockbit">
+  <main class="lost" style={`--grass: url(${grass.src})`}>
+    <a class="home" href="/">
+      <img src={logo.src} alt="Blockbit.es home" width="150" height="31" />
+    </a>
+    <div class="msg">
+      <h1>Page not found</h1>
+      <p>This address leads nowhere. The page may have moved, or the link has a typo.</p>
+      <div class="go">
+        <a class="btn fill" href="/">
+          Back to homepage
+        </a>
+        <a class="btn line" href="/#contact">
+          Write to us
+        </a>
+      </div>
+    </div>
+    <img class="dog" src={dog.src} alt="" width="500" height="370" />
+  </main>
+</Base>
+
+<style>
+  .lost {
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    justify-items: center;
+    padding: 24px max(5vw, 16px) 0;
+    background: var(--grass) repeat-x left bottom / 240px 18px;
+  }
+  .home {
+    justify-self: start;
+  }
+  .msg {
+    align-self: center;
+    text-align: center;
+    max-width: 760px;
+    padding: 48px 0;
+  }
+  h1 {
+    font-size: clamp(40px, 6vw, 76px);
+    color: var(--blue);
+  }
+  p {
+    margin: 16px 0 32px;
+  }
+  .go {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .dog {
+    width: min(260px, 60vw);
+    height: auto;
+    translate: 0 3%;
+  }
+</style>
