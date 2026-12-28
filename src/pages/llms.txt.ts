@@ -6,7 +6,7 @@ export const GET: APIRoute = ({ site: origin }) =>
   new Response(
     `# ${site.name}
 
-> Web3 & AI product studio. We design and build blockchain products, smart contracts, Web3 games and AI agents, then help crypto projects grow their communities. 50+ projects in 10 years.
+> Web3 & AI product studio. We design and build blockchain products, smart contracts, Web3 games and AI agents, then help crypto projects grow their communities. Games, blockchain and AI products since 2021.
 
 Chains we work with: ${chainList}.
 

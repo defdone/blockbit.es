@@ -8,7 +8,7 @@ src/pages/index.astro       page: puts the sections together
 src/layouts/Base.astro      html shell, hash-free in-page scrolling
 src/components/             one file per section (Hero, Work, Faq, Contact, ...); Seo.astro holds the head tags
 src/styles/global.css       tokens (colors, --hh header height), buttons, shared section layout
-src/data/site.ts            all copy that changes: name, services, projects, steps, team, FAQ, chains, links
+src/data/site.ts            all copy that changes: name, services, projects, steps, FAQ, chains, links
 src/lib/contact.ts          contact form logic (validation, honeypot, rate limit, Resend call)
 src/lib/contact-email.ts    the notification email (subject, text and HTML)
 src/pages/api/contact.ts    POST /api/contact, the Vercel Function (origin, content type and size checks)
@@ -32,8 +32,7 @@ Node 22.12+ is required (Astro 7).
 
 ## Content
 
-Edit `src/data/site.ts`. While `team.sample` is `true` the team section shows a "sample content" note.
-Replace the people with real ones, then remove the flag.
+Edit `src/data/site.ts`.
 
 ## Contact form
 
@@ -42,11 +41,11 @@ Browser -> `POST /api/contact` (JSON) -> validation + honeypot -> [Resend](https
 
 Set these in Vercel -> Project -> Settings -> Environment Variables (Production and Preview). No secrets in the repo.
 
-| Name             | Example                           | Notes                                     |
-| ---------------- | --------------------------------- | ----------------------------------------- |
-| `RESEND_API_KEY` | `re_...`                          | Resend -> API Keys, "Sending access"      |
-| `CONTACT_TO`     | `team@your-domain.com`            | existing inbox; comma-separate several    |
-| `CONTACT_FROM`   | `Blockbit.es <hello@blockbit.es>` | an address on a domain verified in Resend |
+| Name             | Example                          | Notes                                     |
+| ---------------- | -------------------------------- | ----------------------------------------- |
+| `RESEND_API_KEY` | `re_...`                         | Resend -> API Keys, "Sending access"      |
+| `CONTACT_TO`     | `team@your-domain.com`           | existing inbox; comma-separate several    |
+| `CONTACT_FROM`   | `Blockbites <hello@blockbit.es>` | an address on a domain verified in Resend |
 
 Spam: hidden honeypot field and 5 messages per IP per 10 minutes (per function instance). If bots get through, add a Vercel Firewall rate-limit rule on `/api/contact`.
 

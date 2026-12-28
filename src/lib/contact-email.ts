@@ -35,7 +35,7 @@ export function emailHtml(m: Message) {
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${escape(message.slice(0, 140))}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff"><tr><td align="center" style="padding:40px 20px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;${font};color:${ink}">
-<tr><td style="padding:0 0 36px;font-size:16px;font-weight:800;letter-spacing:-.01em;color:${ink}">Blockbit&#8204;<span style="display:inline-block;margin-left:1px;padding:1px 5px 2px;border-radius:4px;background:${ink};color:#ffffff;transform:rotate(-4deg)">.es</span></td></tr>
+<tr><td style="padding:0 0 36px;font-size:16px;font-weight:800;letter-spacing:-.01em;color:${ink}">Blockbites</td></tr>
 <tr><td style="font-size:22px;line-height:1.3;font-weight:800;letter-spacing:-.01em;color:${ink}">${escape(name)} wrote through the form</td></tr>
 <tr><td style="padding:6px 0 0;font-size:14px;line-height:1.5"><a href="${reply}" style="color:${soft};text-decoration:none">${escape(email)}</a></td></tr>
 ${tags ? `<tr><td style="padding:18px 0 0;font-size:13px;color:${soft}"><div style="padding:0 0 8px">Interested in</div>${tags}</td></tr>` : ''}

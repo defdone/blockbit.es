@@ -120,12 +120,6 @@ p {
 .btn.line:hover {
   background: var(--sky);
 }
-.sample {
-  margin-top: 20px;
-  font-size: 13px;
-  font-style: italic;
-  opacity: 0.75;
-}
 @media (max-width: 520px) {
   .head {
     flex-wrap: wrap;
@@ -140,7 +134,7 @@ p {
     animation: none !important;
   }
 }
-/* two columns, heading left and content right: Team and FAQ */
+/* two columns, heading left and content right: How we work and FAQ */
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);

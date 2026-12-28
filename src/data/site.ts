@@ -1,5 +1,4 @@
-// All page copy that changes over time lives here. `team.sample: true` shows a "sample content" note on the page:
-// replace the people with real ones, then remove the flag.
+// All page copy that changes over time lives here.
 import service1 from '../assets/service-1.svg';
 import service2 from '../assets/service-2.svg';
 import service3 from '../assets/service-3.svg';
@@ -14,8 +13,8 @@ import casper1 from '../assets/projects/casper-1.png';
 import casper2 from '../assets/projects/casper-2.png';
 
 export const site = {
-  name: 'Blockbit.es',
-  title: 'Blockbit | Onchain & AI builders',
+  name: 'Blockbites',
+  title: 'Blockbites | Onchain & AI builders',
   description:
     'Web3 & AI product studio. We build blockchain apps, smart contracts, Web3 games and AI agents for crypto projects, and grow their communities.',
 };
@@ -31,7 +30,6 @@ export const sections = [
   { href: '#services', label: 'Services' },
   { href: '#projects', label: 'Projects' },
   { href: '#process', label: 'How we work' },
-  { href: '#team', label: 'Team' },
   { href: '#faq', label: 'FAQ' },
 ];
 
@@ -69,7 +67,7 @@ export const projects = [
     name: 'The Unicorn Jump',
     kind: 'Mobile game',
     tags: ['Gaming', 'Design', 'Coding'],
-    text: 'A fast-paced mobile platformer: guide a unicorn across floating platforms, dodge obstacles, collect treasures and customize its look.',
+    text: 'A fast-paced mobile platformer: guide a unicorn across floating platforms, dodge obstacles, collect treasures and customize its look. Released in 2024.',
     url: 'https://unicornjump.com/',
     label: 'unicornjump.com',
     shots: [
@@ -145,15 +143,6 @@ export const steps = [
     text: 'We watch the first weeks closely, fix what comes up, and can keep maintaining the product and growing its community.',
   },
 ];
-
-export const team = {
-  sample: true,
-  people: [
-    { name: 'Name Surname', role: 'Founder, blockchain lead', img: service1 },
-    { name: 'Name Surname', role: 'Project engineer', img: service2 },
-    { name: 'Name Surname', role: 'Community manager', img: service3 },
-  ],
-};
 
 export const faq = [
   {
